@@ -1,8 +1,9 @@
 {
     "agents": [
         "codex",
+        "copilot",
         "claude_code",
-        "copilot"
+        "junie"
     ],
     "cloud": true,
     "guidelines": true,
