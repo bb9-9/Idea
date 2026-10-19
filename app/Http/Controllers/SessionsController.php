@@ -31,8 +31,12 @@ class SessionsController extends Controller
 
     }
 
-    public function destroy() {
+    public function destroy(Request $request) {
         auth()->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect('/')->with('success', 'You have been logged out');
     }
 }
