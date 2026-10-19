@@ -18,9 +18,7 @@ test('It logs in a user', function (): void {
 it('It logs out a user', function (): void {
     $user = User::factory()->create();
 
-
     $this->actingAs($user);
-
 
     visit('/')
         ->click('Logout')

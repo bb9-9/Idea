@@ -3,20 +3,19 @@
 use App\Models\Idea;
 use App\Models\User;
 
-
-test('it belongs to a user', function () {
+test('it belongs to a user', function (): void {
     $idea = Idea::factory()->create();
 
     expect($idea->user)->toBeInstanceOf(User::class);
 });
 
-test('it can have steps', function () {
+test('it can have steps', function (): void {
     $idea = Idea::factory()->create();
 
     expect($idea->steps)->toBeEmpty();
 
     $idea->steps()->create([
-        'description' => 'Step 1'
+        'description' => 'Step 1',
     ]);
 
     expect($idea->fresh()->steps)->toHaveCount(1);

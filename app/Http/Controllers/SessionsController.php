@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Auth;
 
 class SessionsController extends Controller
 {
-    public function create() {
+    public function create()
+    {
         return view('auth.login');
     }
 
@@ -28,10 +29,10 @@ class SessionsController extends Controller
 
         return redirect()->intended('/')->with('success', 'You have been logged in');
 
-
     }
 
-    public function destroy(Request $request) {
+    public function destroy(Request $request)
+    {
         auth()->logout();
 
         $request->session()->invalidate();

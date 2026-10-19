@@ -1,10 +1,9 @@
 <?php
 
 use App\Http\Controllers\IdeaController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionsController;
-
+use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/ideas');
 
