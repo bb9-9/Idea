@@ -1,0 +1,66 @@
+<x-layout>
+    <div class="py-8 max-w-4xl mx-auto">
+        <div class="flex justify-between items-center">
+            <a href="{{ route('ideas.index') }}" class="flex items-center gap-x-2 text-sm font-medium text-primary">
+                Back to Ideas
+            </a>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between gap-x-4">
+            <div class="flex items-center gap-x-3">
+                <h1 class="font-bold text-4xl">
+                    {{ $idea->title }}
+                </h1>
+
+                <div class="mt-2 flex items-center gap-x-2">
+                    <x-idea.status-label :status="$idea->status->value">
+                        {{ $idea->status->label() }}
+                    </x-idea.status-label>
+
+                    <div class="text-muted-foreground text-sm">
+                        {{ $idea->created_at->diffForHumans() }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="gap-x-3 flex items-center shrink-0">
+                <button class="btn btn-outlined">
+                    Edit Idea
+                </button>
+
+                <form method="POST" action="{{ route('idea.destroy', $idea) }}">
+                    @csrf
+                    @method('DELETE')
+
+                    <button class="btn btn-outlined text-red-500">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <x-idea.card class="mt-6">
+            <div class="text-foreground max-w-none cursor-pointer">
+                {{ $idea->description }}
+            </div>
+        </x-idea.card>
+
+        <div>
+            <h3 class="font-bold text-xl mt-6">
+                Links
+            </h3>
+
+            <div class="mt-3 space-y-3 text-primary">
+                @forelse ($idea->links ?? [] as $link)
+                    <x-idea.card :href="$link">
+                        {{ $link }}
+                    </x-idea.card>
+                @empty
+                    <p class="text-muted-foreground text-sm">
+                        No links yet.
+                    </p>
+                @endforelse
+            </div>
+        </div>
+    </div>
+</x-layout>
