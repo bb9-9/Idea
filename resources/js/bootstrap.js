@@ -1,8 +1,12 @@
-import axios from 'axios'
-import alpinejs from 'alpinejs'
-import alpine from "alpinejs/src/alpine.js";
-window.axios = axios
-window.Alpine = alpine;
+import axios from 'axios';
+import Alpine from 'alpinejs'
+import focus from '@alpinejs/focus'
 
-window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
-alpine.start()
+window.axios = axios;
+
+window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
+window.Alpine = Alpine;
+
+Alpine.plugin(focus);
+Alpine.start();
