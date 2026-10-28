@@ -42,9 +42,14 @@ class IdeaController extends Controller
      */
     public function store(StoreIdeaRequest $request)
     {
-        Auth::user()->ideas()->create($request->validated());
+        $idea = Auth::user()->ideas()->create($request->safe()->except('steps'));
 
-        return redirect()->route('ideas.index')
+        $idea->steps()->createMany(
+            collect($request->steps)->map(fn ($step) => ['description' => $step])
+        );
+
+        return redirect()
+            ->route('ideas.index')
             ->with('success', 'Idea created successfully.');
     }
 

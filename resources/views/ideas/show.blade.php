@@ -47,6 +47,38 @@
 
         <div>
             <h3 class="font-bold text-xl mt-6">
+                Steps
+            </h3>
+
+            <div class="mt-3 space-y-3">
+                @forelse ($idea->steps ?? [] as $step)
+                    <x-idea.card class="font-medium flex gap-x-3 items-center">
+                        <form method = "POST" action="{{ route('step.update', $step) }}">
+                            @csrf
+                            @method('PATCH')
+                            <div class="flex items-center gap-x-3">
+                                <button type="submit" role="checkbox"
+                                    class="size-5 flex items-center justify-center rounded-lg
+                                 text-primary-foreground border border-primary
+                                 {{ $step->completed ? 'bg-primary' : 'border border-b-primary'}}">
+                                    &check;
+                                </button>
+                                <span class="{{ $step->completed ? "line-through text-muted-foreground" : ''}}">
+                                    {{ $step->description }}
+                                </span>
+                            </div>
+                        </form>
+                    </x-idea.card>
+                @empty
+                    <p class="text-muted-foreground text-sm">
+                        No steps yet.
+                    </p>
+                @endforelse
+            </div>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-xl mt-6">
                 Links
             </h3>
 
