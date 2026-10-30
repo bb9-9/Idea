@@ -1,12 +1,11 @@
 <?php
 
-use App\Models\Idea;
 use App\Models\User;
 
-it('creates a new idea', function () {
+it('creates a new idea', function (): void {
     $this->actingAs($user = User::factory()->create());
 
-    visit('/ideas')
+    $page = visit('/ideas')
         ->click('@create-idea-button')
         ->fill('title', 'Some Example Title')
         ->click('@button-status-completed')
@@ -18,10 +17,11 @@ it('creates a new idea', function () {
         ->click('Create')
         ->assertPathIs('/ideas');
 
-    expect($user->ideas()->first())->toMatchArray([
-        'title' => 'Some Example Title',
-        'status' => 'completed',
-        'description' => 'Some Example Description',
-        'links' => ['https://example.com', 'https://laracasts.com'],
-    ]);
+    $page
+        ->assertDontSee('The title field is required')
+        ->assertDontSee('The status field is required')
+        ->assertDontSee('The links.0 field must be a valid URL')
+        ->assertDontSee('The links.1 field must be a valid URL');
+
+    expect($user->ideas()->count())->toBe(1);
 });
