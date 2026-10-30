@@ -6,6 +6,16 @@
             </a>
         </div>
 
+        @if ($idea->image_path)
+            <div class="mt-4 rounded-lg overflow-hidden w-full h-auto">
+                <img
+                    src="{{ asset('storage/' . $idea->image_path) }}"
+                    alt="{{ $idea->title }}"
+                    class="w-full h-full object-cover"
+                >
+            </div>
+        @endif
+
         <div class="mt-4 flex items-center justify-between gap-x-4">
             <div class="flex items-center gap-x-3">
                 <h1 class="font-bold text-4xl">

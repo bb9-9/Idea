@@ -18,7 +18,7 @@
 
     @session('success')
         <div
-            x-data="(show: true)"
+            x-data="{ show: true }"
             x-init="setTimeout(() => show = false, 3000)"
             x-show="show"
             x-transition.opacity.out.duration.300ms

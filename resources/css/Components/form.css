@@ -75,3 +75,16 @@ input[type=file] {
     line-height: 1.25rem;
     color: var(--color-foreground);
 }
+
+input[type=file]::file-selector-button {
+    background: var(--color-primary);
+    border: 0;
+    border-radius: var(--radius-lg);
+    color: var(--color-primary-foreground);
+    padding-inline: calc(var(--spacing) * 3);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    height: calc(var(--spacing) * 8);
+    margin-right: calc(var(--spacing) * 3);
+}

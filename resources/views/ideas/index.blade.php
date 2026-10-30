@@ -1,3 +1,4 @@
+@php use App\IdeaStatus; @endphp
 <x-layout>
     <div x-data="{ show: false }">
         <header class="py-8 md:py-12">
@@ -26,7 +27,7 @@
                 All
             </a>
 
-            @foreach (\App\IdeaStatus::cases() as $status)
+            @foreach (IdeaStatus::cases() as $status)
                 <a
                     href="/ideas?status={{ $status->value }}"
                     class="btn {{ request('status') === $status->value ? '' : 'btn-outlined' }}"
@@ -40,6 +41,16 @@
             <div class="grid md:grid-cols-2 gap-6">
                 @forelse($ideas as $idea)
                     <x-idea.card href="{{ route('idea.show', $idea) }}">
+                        @if($idea->image_path)
+                            <div class="mb-4 -mx-4 -mt-4 rounded-t-lg overflow-hidden">
+                                <img
+                                    src="{{ asset('storage/' . $idea->image_path) }}"
+                                    alt="{{ $idea->title }}"
+                                    class="w-full h-48 object-cover"
+                                >
+                            </div>
+                        @endif
+
                         <h3 class="text-foreground text-lg">
                             {{ $idea->title }}
                         </h3>
@@ -76,6 +87,7 @@
                 }"
                 method="POST"
                 action="{{ route('idea.store') }}"
+                enctype="multipart/form-data"
             >
 
                 @csrf
@@ -103,7 +115,7 @@
                                 </button>
                             @endforeach
 
-                            <input type="hidden" name="status" value="{{ $status }}">
+                            <input type="hidden" name="status" value="{{ $status->value }}">
                         </div>
 
                         <x-form.error name="status"/>
@@ -116,11 +128,18 @@
                         placeholder="Describe your idea..."
                     />
 
+                    <div class="space-y-2">
+                        <label for="image" class="label">Featured Image</label>
+
+                        <input type="file" name="image" accept="image/*">
+                        <x-form.error name="image"/>
+                    </div>
+
                     <div>
                         <fieldset class="space-y-3">
                             <legend class="label">Actionable Steps</legend>
 
-                            <template x-for="(step, index) in steps" :key = "step">
+                            <template x-for="(step, index) in steps" :key="step">
                                 <div class="flex gap-x-2 items-center">
                                     <input name="steps[]" x-model="step" class="input" readonly>
 
@@ -161,7 +180,7 @@
                         <fieldset class="space-y-3">
                             <legend class="label">Links</legend>
 
-                            <template x-for="(link, index) in links" :key = "link">
+                            <template x-for="(link, index) in links" :key="link">
                                 <div class="flex gap-x-2 items-center">
                                     <input name="links[]" x-model="link" class="input">
 

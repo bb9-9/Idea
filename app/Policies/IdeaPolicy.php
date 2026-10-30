@@ -28,7 +28,7 @@ class IdeaPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $user->exists;
     }
 
     /**
