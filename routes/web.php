@@ -4,6 +4,7 @@ use App\Http\Controllers\IdeaController;
 use App\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\SessionsController;
 use App\Http\Controllers\StepController;
+use App\Http\Controllers\IdeaImageController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/ideas');
@@ -11,7 +12,10 @@ Route::redirect('/', '/ideas');
 Route::get('/ideas', [IdeaController::class, 'index'])->name('ideas.index')->middleware('auth');
 Route::get('ideas/{idea}', [IdeaController::class, 'show'])->name('idea.show')->middleware('auth');
 Route::post('ideas', [IdeaController::class, 'store'])->name('idea.store')->middleware('auth');
+Route::patch('ideas/{idea}', [IdeaController::class, 'update'])->name('idea.update')->middleware('auth');
+
 Route::delete('ideas/{idea}', [IdeaController::class, 'destroy'])->name('idea.destroy')->middleware('auth');
+Route::delete('/ideas/{idea}/image', [IdeaImageController::class, 'destroy'])->name('idea.image.destroy')->middleware('auth');
 
 Route::patch('/steps/{step}', [StepController::class, 'update'])->name('step.update')->middleware('auth');
 
