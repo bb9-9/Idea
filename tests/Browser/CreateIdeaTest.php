@@ -1,27 +1,34 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\User;
 
 it('creates a new idea', function (): void {
     $this->actingAs($user = User::factory()->create());
 
-    $page = visit('/ideas')
+    visit('/ideas')
         ->click('@create-idea-button')
         ->fill('title', 'Some Example Title')
         ->click('@button-status-completed')
-        ->fill('description', 'Some Example Description')
-        ->fill('@new-link', 'https://example.com')
-        ->click('@add-link')
+        ->fill('description', 'An example description')
         ->fill('@new-link', 'https://laracasts.com')
         ->click('@add-link')
+        ->fill('@new-link', 'https://laravel.com')
+        ->click('@add-link')
+        ->fill('@new-Step' , 'blah blah')
+        ->click('@add-step')
+        ->fill('@new-Step' , 'blah blah again')
+        ->click('@add-step')
         ->click('Create')
         ->assertPathIs('/ideas');
 
-    $page
-        ->assertDontSee('The title field is required')
-        ->assertDontSee('The status field is required')
-        ->assertDontSee('The links.0 field must be a valid URL')
-        ->assertDontSee('The links.1 field must be a valid URL');
+    expect($idea = $user->ideas()->first())->toMatchArray([
+        'title' => 'Some Example Title',
+        'status' => 'completed',
+        'description' => 'An example description',
+        'links' => ['https://laracasts.com', 'https://laravel.com'],
+    ]);
 
-    expect($user->ideas()->count())->toBe(1);
+    expect($idea->steps)->toHaveCount(2);
 });
