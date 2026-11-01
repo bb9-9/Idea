@@ -6,10 +6,12 @@
 
         <div class="flex items-center gap-5">
             @auth
-                    <form action="/logout" method="POST">
-                        @csrf
-                        <button type="submit" class="btn">Logout</button>
-                    </form>
+                <a href="{{ route('profile.edit') }}">Edit profile</a>
+
+                <form action="/logout" method="POST">
+                    @csrf
+                    <button type="submit" class="btn">Logout</button>
+                </form>
             @endauth
 
             @guest
